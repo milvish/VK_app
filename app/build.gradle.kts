@@ -13,6 +13,7 @@ android {
     namespace = "com.lizina.vkapp"
     compileSdk {
         version = release(37)
+
     }
 
     defaultConfig {

@@ -86,6 +86,7 @@ fun AppDetailsScreen(
                     onDeveloperClick = {
                         viewModel.showUnderDevelopmentMessage()
                     },
+                    onWishlistClick = { viewModel.toggleWishlist() },
                     modifier = Modifier
                         .fillMaxSize()
                         .safeDrawingPadding()
