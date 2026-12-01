@@ -8,25 +8,27 @@ import com.lizina.vkapp.domain.appdetails.Category
 fun CatalogItemDto.toDomain(): AppDetails = AppDetails(
     id = id,
     name = name,
-    developer = "",                   // сервер /catalog не отдаёт
+    developer = "",
     category = categoryFromString(category),
-    ageRating = 0,                    // сервер /catalog не отдаёт
-    size = 0f,                        // сервер /catalog не отдаёт
+    ageRating = 0,
+    size = 0f,
     iconUrl = iconUrl,
-    screenshotUrlList = null,         // сервер /catalog не отдаёт
+    screenshotUrlList = null,
     description = description,
+    isInWishlist = false
 )
 
 fun AppDetailsNetworkDto.toDomain(): AppDetails = AppDetails(
     id = id,
     name = name,
-    developer = developer.ifEmpty { "Неизвестен" }, // Красивая заглушка
+    developer = developer.ifEmpty { "Неизвестен" },
     category = categoryFromString(category),
     ageRating = ageRating,
     size = size,
     iconUrl = iconUrl,
     screenshotUrlList = screenshotUrlList,
     description = description,
+    isInWishlist = false
 )
 
 private fun categoryFromString(value: String): Category {
