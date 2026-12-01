@@ -33,6 +33,7 @@ fun AppDetailsContent(
     onReadMoreClick: () -> Unit,
     onDeveloperClick: () -> Unit,
     onSimilarAppDownloadClick: (SimilarApp) -> Unit,
+    onWishlistClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val appDetails = content.appDetails
@@ -41,8 +42,10 @@ fun AppDetailsContent(
     Column(modifier = modifier.verticalScroll(rememberScrollState())) {
 
         Toolbar(
+            isInWishlist = appDetails.isInWishlist,
             onBackClick = onBackClick,
             onShareClick = onShareClick,
+            onWishlistClick = onWishlistClick,
         )
         Spacer(Modifier.height(8.dp))
         AppDetailsHeader(

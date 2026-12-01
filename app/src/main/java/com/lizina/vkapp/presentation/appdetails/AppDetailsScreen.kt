@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -15,6 +16,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.lizina.vkapp.R
@@ -86,6 +89,7 @@ fun AppDetailsScreen(
                     onDeveloperClick = {
                         viewModel.showUnderDevelopmentMessage()
                     },
+                    onWishlistClick = { viewModel.toggleWishlist() },
                     modifier = Modifier
                         .fillMaxSize()
                         .safeDrawingPadding()
@@ -94,6 +98,8 @@ fun AppDetailsScreen(
             }
         }
     }
+
+    Button(onClick = {}, modifier = Modifier.semantics{ this.contentDescription = "Description"}) { }
 }
 
 @Composable
